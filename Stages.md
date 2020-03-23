@@ -1,14 +1,19 @@
 # Stages
 
-The build process is defined by stages, which will sequentially (unless defined to always run, even when the build fails, like the Notify stage).
+The build process is defined by stages, which run sequentially.
+The build system is `rake`, all stages are defined in the `Rakefile` in the toolchain repository.
+
+**Run build**: `rake docs:all` (assumes a correct setup)
 
 ## Setup
+**Command**: `bash toolchain/setup/setup.sh`
 
 Setup all environments needed for the test and/or build:
 * Ruby 2.6 or later
     * Installed gems
 
 ## Test
+**Command**: `rake docs:test`
 
 Run all tests defined in `lib/extensions.d`:
 * ID Checker
@@ -20,6 +25,7 @@ Run all tests defined in `lib/extensions.d`:
 You can write your own tests during this stage, consult [Test/Extension](Stages/Test/Extension.md** for more information.
 
 ## Pre
+**Command**: `rake docs:pre`
 
 Runs _Pre Processing_, defined by `BaseProcess`es in `lib/pre.d`:
 * Combine and transpile Javascript: Transpile new ES features to increase cross-browser compatibility and combine all Javascript tags (that are not marked `noblob`) into one blob file for faster loading.
@@ -27,6 +33,7 @@ Runs _Pre Processing_, defined by `BaseProcess`es in `lib/pre.d`:
 To create your own processes, refert to [PrePost/Process](Stages/PrePost/Process.md).
 
 ## Build
+**Command**: `rake docs:build`
 
 Build the documentation.
 The build uses a custom version of the [HTML5 Multipage Converter](https://github.com/owenh000/asciidoctor-multipage) and produces a custom Table of Contents.
@@ -38,6 +45,7 @@ The build uses a custom version of the [HTML5 Multipage Converter](https://githu
 * PDF
 
 ## Post
+**Command**: `rake docs:post`
 
 Runs _Post Processing_, defined by `BaseProcess`es in `lib/post.d`:
 * CodeRay Style: include CodeRay stylesheet on every page (overwrites default: includes CodeRay style on pages with source code samples)
@@ -58,3 +66,4 @@ Deploy to either Github Pages or S3 (using [wirecard/s3-deploy](https://github.c
 
 Send message to e.g. Slack (or other services).
 Please see the Github Actions Marketplace, as this is not integrated in the toolchain.
+
