@@ -22,7 +22,7 @@ Run all tests defined in `lib/extensions.d`:
 * Link Checker
 * more to come...
 
-You can write your own tests during this stage, consult [Test/Extension](Stages/Test/Extension.md** for more information.
+You can write your own tests during this stage, consult [Test/Extension](Stages/Test/Extension) for more information.
 
 ## Pre
 **Command**: `rake docs:pre`
@@ -30,7 +30,7 @@ You can write your own tests during this stage, consult [Test/Extension](Stages/
 Runs _Pre Processing_, defined by `BaseProcess`es in `lib/pre.d`:
 * Combine and transpile Javascript: Transpile new ES features to increase cross-browser compatibility and combine all Javascript tags (that are not marked `noblob`) into one blob file for faster loading.
 
-To create your own processes, refert to [PrePost/Process](Stages/PrePost/Process.md).
+To create your own processes, refert to [PrePost/Process](Stages/PrePost/Process).
 
 ## Build
 **Command**: `rake docs:build`
@@ -56,14 +56,5 @@ Runs _Post Processing_, defined by `BaseProcess`es in `lib/post.d`:
 Disabled processes:
 * HTML Post Processing: This is not registered with the `PostProcessManager`, because the functionality is executed durint the **Build** stage.
 
-To create your own processes, refert to [PrePost/Process](Stages/PrePost/Process.md).
-
-## Deploy
-
-Deploy to either Github Pages or S3 (using [wirecard/s3-deploy](https://github.com/wirecard/s3-deploy/)).
-
-## Notify (WIP)
-
-Send message to e.g. Slack (or other services).
-Please see the Github Actions Marketplace, as this is not integrated in the toolchain.
+To create your own processes, refert to [PrePost/Process](Stages/PrePost/Process).
 
